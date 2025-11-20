@@ -1,0 +1,159 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 216 70% 4%;
+    --foreground: 223 51% 96%;
+    --card: 222 35% 10%;
+    --card-foreground: 223 51% 96%;
+    --popover: 222 35% 10%;
+    --popover-foreground: 223 51% 96%;
+    --primary: 350 100% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 253 94% 58%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 28% 20%;
+    --muted-foreground: 215 16% 72%;
+    --accent: 172 78% 55%;
+    --accent-foreground: 210 40% 12%;
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 28% 28%;
+    --input: 215 28% 28%;
+    --ring: 350 100% 67%;
+    --radius: 0.75rem;
+
+    --tm-gradient-body: radial-gradient(circle at 20% 20%, rgba(255, 106, 136, 0.25), transparent 55%),
+      radial-gradient(circle at 80% 0%, rgba(91, 62, 252, 0.35), transparent 45%),
+      radial-gradient(circle at 50% 100%, rgba(46, 230, 213, 0.35), transparent 50%),
+      linear-gradient(140deg, #050910 0%, #0b1021 50%, #050910 100%);
+    --tm-gradient-primary: linear-gradient(120deg, #ffb347 0%, #ff6a88 45%, #b14dff 90%);
+    --tm-gradient-accent: linear-gradient(120deg, #2ee6d5 0%, #58b6ff 55%, #b14dff 100%);
+    --tm-gradient-surface: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(5, 9, 16, 0.9));
+    --tm-surface-border: rgba(255, 255, 255, 0.12);
+    --tm-surface-glow: rgba(255, 106, 136, 0.35);
+  }
+
+  .dark {
+    --background: 216 70% 4%;
+    --foreground: 223 51% 96%;
+    --card: 222 35% 10%;
+    --card-foreground: 223 51% 96%;
+    --popover: 222 35% 10%;
+    --popover-foreground: 223 51% 96%;
+    --primary: 350 100% 67%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 253 94% 58%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 220 28% 20%;
+    --muted-foreground: 215 16% 72%;
+    --accent: 172 78% 55%;
+    --accent-foreground: 210 40% 12%;
+    --destructive: 0 80% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 215 28% 28%;
+    --input: 215 28% 28%;
+    --ring: 350 100% 67%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply text-foreground;
+    background-color: #050910;
+    background-image: var(--tm-gradient-body);
+    min-height: 100vh;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.035) 0px,
+        rgba(255, 255, 255, 0.035) 2px,
+        transparent 2px,
+        transparent 6px
+      ),
+      radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.08), transparent 45%);
+    mix-blend-mode: soft-light;
+    opacity: 0.25;
+  }
+
+  h1,
+  h2,
+  .gradient-text {
+    background-image: var(--tm-gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  ::selection {
+    background: rgba(255, 106, 136, 0.4);
+    color: #050910;
+  }
+}
+
+@layer components {
+  .tm-surface {
+    background-image: var(--tm-gradient-surface);
+    border: 1px solid var(--tm-surface-border);
+    box-shadow: 0 20px 55px rgba(5, 9, 16, 0.65);
+    backdrop-filter: blur(22px);
+  }
+
+  .tm-glass {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+  }
+
+  .tm-gradient-border {
+    position: relative;
+  }
+
+  .tm-gradient-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    padding: 1px;
+    background-image: var(--tm-gradient-accent);
+    -webkit-mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background-image: var(--tm-gradient-primary);
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .glass-panel {
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+  }
+
+  .glow-ring {
+    box-shadow: 0 0 35px var(--tm-surface-glow);
+  }
+}
+

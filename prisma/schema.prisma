@@ -1,0 +1,75 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(cuid())
+  employeeId    String    @unique
+  password      String
+  storageLimit  Float     @default(5368709120) // 5GB in bytes
+  storageUsed   Float     @default(0)
+  role          String    @default("user") // "user" or "admin"
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  files         File[]
+  activityLogs  ActivityLog[]
+  folders       Folder[]
+
+  @@map("users")
+}
+
+model File {
+  id            String    @id @default(cuid())
+  fileName      String
+  fileSize      Float
+  fileType      String
+  s3Key         String    @unique
+  passwordHash  String?   // For password-protected files
+  userId        String
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  folderId      String?
+  folder        Folder?   @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  uploadedAt    DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+
+  @@map("files")
+}
+
+model ActivityLog {
+  id          String   @id @default(cuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  action      String   // "upload", "download", "delete", "login", etc.
+  details     String?  // Additional details about the action
+  createdAt   DateTime @default(now())
+
+  @@map("activity_logs")
+}
+
+model Folder {
+  id        String   @id @default(cuid())
+  name      String
+  path      String   // relative path from root e.g., "projects/reports"
+  parentId  String?
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  files     File[]
+  shareSlug String?  @unique
+  isPublic  Boolean  @default(false)
+  passwordHash String?
+  sharedAt  DateTime?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([userId, path])
+  @@map("folders")
+}
+
